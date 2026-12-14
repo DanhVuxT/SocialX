@@ -1,5 +1,6 @@
 package danhvu.example.identity_service.controller;
 
+import jakarta.validation.Valid;
 import java.util.List;
 
 import danhvu.example.identity_service.enums.ApiResponseCode;
@@ -24,7 +25,7 @@ public class RoleController {
     RoleService roleService;
 
     @PostMapping
-    ApiResponse<RoleResponse> create(@RequestBody RoleRequest request) {
+    ApiResponse<RoleResponse> create(@Valid @RequestBody RoleRequest request) {
         return ApiResponse.from(ApiResponseCode.SUCCESS_CREATE, roleService.create(request));
     }
 

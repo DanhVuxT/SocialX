@@ -9,12 +9,18 @@ import org.springframework.http.HttpStatusCode;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public enum ErrorCode {
+    INTERNAL_ERROR(9999, "Lỗi hệ thống", HttpStatus.INTERNAL_SERVER_ERROR),
+    INVALID_EMAIL(1012, "Email không hợp lệ", HttpStatus.BAD_REQUEST),
+    ROLE_NOT_FOUND(1013, "Vai trò không tồn tại", HttpStatus.BAD_REQUEST),
+    PERMISSION_NOT_FOUND(1014, "Quyền không tồn tại", HttpStatus.BAD_REQUEST),
+    DATA_CONFLICT(5002, "Dữ liệu đang được sử dụng hoặc đã tồn tại", HttpStatus.CONFLICT),
+
     // Auth & User
     INVALID_TOKEN(1009, "Token không hợp lệ", HttpStatus.UNAUTHORIZED),
     TOKEN_EXPIRED(1010, "Phiên làm việc đã hết hạn", HttpStatus.UNAUTHORIZED),
     USER_EXISTED(1002, "Tên người dùng đã tồn tại", HttpStatus.BAD_REQUEST),
-    USERNAME_INVALID(1003, "Tên người dùng phải có ít nhất {min} ký tự", HttpStatus.BAD_REQUEST),
-    INVALID_PASSWORD(1004, "Mật khẩu phải có ít nhất {min} ký tự", HttpStatus.BAD_REQUEST),
+    USERNAME_INVALID(1003, "Tên người dùng phải có từ 4 đến 50 ký tự và không được để trống", HttpStatus.BAD_REQUEST),
+    INVALID_PASSWORD(1004, "Mật khẩu phải có ít nhất 8 ký tự, không quá 72 byte UTF-8 và không được để trống", HttpStatus.BAD_REQUEST),
     USER_NOT_EXISTED(1005, "Người dùng không tồn tại", HttpStatus.NOT_FOUND),
     UNAUTHENTICATED(1006, "Chưa xác thực danh tính", HttpStatus.UNAUTHORIZED),
     UNAUTHORIZED(1007, "Bạn không có quyền truy cập", HttpStatus.FORBIDDEN),

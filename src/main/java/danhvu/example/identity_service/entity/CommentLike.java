@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@Table(uniqueConstraints = {@UniqueConstraint(columnNames = {"user_id", "post_id"})})
+@Table(uniqueConstraints = {@UniqueConstraint(columnNames = {"user_id", "comment_id"})})
 public class CommentLike {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

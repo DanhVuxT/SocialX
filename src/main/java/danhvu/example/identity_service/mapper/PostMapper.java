@@ -11,6 +11,10 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring", uses = {CommentMapper.class})
 public interface PostMapper {
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "user", source = "user")
+    @Mapping(target = "comments", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
     Post toPost(PostRequest request, User user);
 
     PostResponse toPostResponse(Post post, long like, boolean isLiked);

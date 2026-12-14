@@ -95,11 +95,10 @@ public class PostService {
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new AppException(ErrorCode.POST_NOT_FOUND));
 
-        if (!post.getUser().getId().equals(userId) && !userRole.equals("ADMIN")) {
+        if (!post.getUser().getId().equals(userId) && !(userRole != null && java.util.Arrays.asList(userRole.split(" ")).contains("ROLE_ADMIN"))) {
             throw new AppException(ErrorCode.NOT_POST_OWNER);
         }
 
         postRepository.delete(post);
     }
 }
-

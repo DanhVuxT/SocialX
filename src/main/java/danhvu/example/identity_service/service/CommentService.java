@@ -59,7 +59,7 @@ public class CommentService {
 
         boolean isCommentOwner = comment.getUser().getId().equals(userId);
         boolean isPostOwner = comment.getPost().getUser().getId().equals(userId);
-        boolean isAdmin = userRole.equals("ADMIN");
+        boolean isAdmin = (userRole != null && java.util.Arrays.asList(userRole.split(" ")).contains("ROLE_ADMIN"));
 
         if (!isCommentOwner && !isPostOwner && !isAdmin) {
             throw new AppException(ErrorCode.UNAUTHORIZED);
@@ -68,4 +68,3 @@ public class CommentService {
         commentRepository.delete(comment);
     }
 }
-
