@@ -1,24 +1,28 @@
 package danhvu.example.identity_service.dto.request;
 
-import danhvu.example.identity_service.entity.Role;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import lombok.*;
-import lombok.experimental.FieldDefaults;
-
 import java.util.Date;
-import java.util.Set;
+
+import danhvu.example.identity_service.validator.DobConstraint;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.*;
 
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Builder
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class UserCreateRequest {
-        String username;
-        String email;
-        String phoneNumber;
-        String password;
-        Date dob;
+    @NotBlank(message = "USERNAME_INVALID")
+    @Size(min = 4, max = 50, message = "USERNAME_INVALID")
+    private String username;
+    @Email(message = "INVALID_EMAIL")
+    private String email;
+    @Size(max = 20, message = "INVALID_INPUT")
+    private String phoneNumber;
+    @NotBlank(message = "INVALID_PASSWORD")
+    @Size(min = 8, max = 72, message = "INVALID_PASSWORD")
+    private String password;
+    @DobConstraint(min = 10, message = "INVALID_DOB")
+    private Date dob;
 }

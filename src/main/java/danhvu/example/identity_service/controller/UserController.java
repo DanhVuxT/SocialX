@@ -23,7 +23,7 @@ public class UserController {
 
     @PostMapping
     ApiResponse<UserResponse> createUser(@RequestBody @Valid UserCreateRequest request) {
-        return ApiResponse.from(ApiResponseCode.SUCCESS_CREATE, userService.createUser(request));
+        return ApiResponse.from(ApiResponseCode.REGISTER_SUCCESS, userService.createUser(request));
     }
 
     @GetMapping
@@ -47,7 +47,7 @@ public class UserController {
     }
 
     @PutMapping("/{userId}")
-    ApiResponse<UserResponse> updateUser(@PathVariable String userId, @RequestBody UserUpdateRequest request) {
+    ApiResponse<UserResponse> updateUser(@PathVariable String userId, @Valid @RequestBody UserUpdateRequest request) {
         return ApiResponse.from(ApiResponseCode.SUCCESS_UPDATE, userService.updateUser(userId, request));
     }
 }

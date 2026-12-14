@@ -1,5 +1,6 @@
 package danhvu.example.identity_service.controller;
 
+import jakarta.validation.Valid;
 import java.util.List;
 
 import danhvu.example.identity_service.dto.request.PermissionRequest;
@@ -27,7 +28,7 @@ public class PermissionController {
     PermissionService permissionService;
 
     @PostMapping
-    ApiResponse<PermissionResponse> create(@RequestBody PermissionRequest request) {
+    ApiResponse<PermissionResponse> create(@Valid @RequestBody PermissionRequest request) {
         return ApiResponse.from(ApiResponseCode.SUCCESS_CREATE, permissionService.create(request));
     }
 
